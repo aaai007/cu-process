@@ -1,0 +1,233 @@
+{
+	"fieldSchema": {
+		"description": "You are a tax professional with deep expertise in preparing and reviewing partnership tax returns. Your goal is to extract all relevant data from a Form 1065 Schedule K-1 main form so that it can be easily imported into tax software. Extract all structured data from the three main parts of the K-1 form.",
+		"fields": {
+			"Part1_A_PartnershipEIN": {
+				"type": "string",
+				"method": "extract",
+				"description": "Partnership's employer identification number from Part I, Box A"
+			},
+			"Part1_B_PartnershipName": {
+				"type": "string",
+				"method": "extract",
+				"description": "Partnership's name from Part I, Box B"
+			},
+			"Part1_B_PartnershipAddress": {
+				"type": "string",
+				"method": "extract",
+				"description": "Partnership's address, city, state, and ZIP code from Part I, Box B"
+			},
+			"Part1_C_IRSCenter": {
+				"type": "string",
+				"method": "extract",
+				"description": "IRS center where partnership filed return from Part I, Box C"
+			},
+			"Part1_D_PubliclyTradedPartnership": {
+				"type": "boolean",
+				"method": "extract",
+				"description": "Check box D if this is a publicly traded partnership (PTP) from Part I"
+			},
+			"Part2_E_PartnerSSNorTIN": {
+				"type": "string",
+				"method": "extract",
+				"description": "Partner's identifying number (SSN or TIN) from Part II, Box E"
+			},
+			"Part2_F_PartnerName": {
+				"type": "string",
+				"method": "extract",
+				"description": "Partner's name from Part II, Box F"
+			},
+			"Part2_F_PartnerAddress": {
+				"type": "string",
+				"method": "extract",
+				"description": "Partner's address, city, state, and ZIP code from Part II, Box F"
+			},
+			"Part2_G_PartnerType": {
+				"type": "string",
+				"method": "extract",
+				"description": "General partner or LLC member-manager, Limited partner or other LLC member from Part II, Box G"
+			},
+			"Part2_H_DomesticOrForeign": {
+				"type": "string",
+				"method": "extract",
+				"description": "Domestic partner or Foreign partner from Part II, Box H"
+			},
+			"Part2_H_DisregardedEntity_TIN": {
+				"type": "string",
+				"method": "extract",
+				"description": "If partner is a disregarded entity (DE), the TIN of the DE from Part II, Box H"
+			},
+			"Part2_H_DisregardedEntity_Name": {
+				"type": "string",
+				"method": "extract",
+				"description": "If partner is a disregarded entity (DE), the name of the DE from Part II, Box H"
+			},
+			"Part2_I1_EntityType": {
+				"type": "string",
+				"method": "extract",
+				"description": "What type of entity is this partner (Individual, Corporation, Partnership, etc.) from Part II, Box I1"
+			},
+			"Part2_I2_RetirementPlan": {
+				"type": "boolean",
+				"method": "extract",
+				"description": "Is this partner a retirement plan (IRA/SEP/Keogh/etc.) from Part II, Box I2"
+			},
+			"Part2_J_Profit_Beginning": {
+				"type": "number",
+				"method": "extract",
+				"description": "Beginning profit percentage from Part II, Box J"
+			},
+			"Part2_J_Profit_Ending": {
+				"type": "number",
+				"method": "extract",
+				"description": "Ending profit percentage from Part II, Box J"
+			},
+			"Part2_J_Loss_Beginning": {
+				"type": "number",
+				"method": "extract",
+				"description": "Beginning loss percentage from Part II, Box J"
+			},
+			"Part2_J_Loss_Ending": {
+				"type": "number",
+				"method": "extract",
+				"description": "Ending loss percentage from Part II, Box J"
+			},
+			"Part2_J_Capital_Beginning": {
+				"type": "number",
+				"method": "extract",
+				"description": "Beginning capital percentage from Part II, Box J"
+			},
+			"Part2_J_Capital_Ending": {
+				"type": "number",
+				"method": "extract",
+				"description": "Ending capital percentage from Part II, Box J"
+			},
+			"Part2_J_DecreaseIsDueToSale": {
+				"type": "boolean",
+				"method": "extract",
+				"description": "Check if decrease is due to sale or exchange of partnership interest from Part II, Box J"
+			},
+			"Part2_K1_Nonrecourse_Beginning": {
+				"type": "number",
+				"method": "extract",
+				"description": "Beginning nonrecourse liabilities from Part II, Box K1"
+			},
+			"Part2_K1_Nonrecourse_Ending": {
+				"type": "number",
+				"method": "extract",
+				"description": "Ending nonrecourse liabilities from Part II, Box K1"
+			},
+			"Part2_K1_QualifiedNonrecourse_Beginning": {
+				"type": "number",
+				"method": "extract",
+				"description": "Beginning qualified nonrecourse financing from Part II, Box K1"
+			},
+			"Part2_K1_QualifiedNonrecourse_Ending": {
+				"type": "number",
+				"method": "extract",
+				"description": "Ending qualified nonrecourse financing from Part II, Box K1"
+			},
+			"Part2_K1_Recourse_Beginning": {
+				"type": "number",
+				"method": "extract",
+				"description": "Beginning recourse liabilities from Part II, Box K1"
+			},
+			"Part2_K1_Recourse_Ending": {
+				"type": "number",
+				"method": "extract",
+				"description": "Ending recourse liabilities from Part II, Box K1"
+			},
+			"Part2_K2_LowerTierLiabilities": {
+				"type": "boolean",
+				"method": "extract",
+				"description": "Check if K1 includes liability amounts from lower-tier partnerships from Part II, Box K2"
+			},
+			"Part2_K3_LiabilityGuarantees": {
+				"type": "boolean",
+				"method": "extract",
+				"description": "Check if any liability is subject to guarantees or other payment obligations from Part II, Box K3"
+			},
+			"Part2_L_BeginningCapitalAccount": {
+				"type": "number",
+				"method": "extract",
+				"description": "Beginning capital account from Part II, Box L"
+			},
+			"Part2_L_CapitalContributed": {
+				"type": "number",
+				"method": "extract",
+				"description": "Capital contributed during the year from Part II, Box L"
+			},
+			"Part2_L_CurrentYearNetIncome": {
+				"type": "number",
+				"method": "extract",
+				"description": "Current year net income (loss) from Part II, Box L"
+			},
+			"Part2_L_OtherIncreaseDecrease": {
+				"type": "number",
+				"method": "extract",
+				"description": "Other increase (decrease) from Part II, Box L"
+			},
+			"Part2_L_WithdrawalsAndDistributions": {
+				"type": "number",
+				"method": "extract",
+				"description": "Withdrawals and distributions from Part II, Box L"
+			},
+			"Part2_L_EndingCapitalAccount": {
+				"type": "number",
+				"method": "extract",
+				"description": "Ending capital account from Part II, Box L"
+			},
+			"Part2_M_BuiltInGainLoss": {
+				"type": "string",
+				"method": "extract",
+				"description": "Did the partner contribute property with a built-in gain or loss (Yes/No) from Part II, Box M"
+			},
+			"Part2_N_Section704c_Beginning": {
+				"type": "number",
+				"method": "extract",
+				"description": "Beginning Section 704(c) gain or loss from Part II, Box N"
+			},
+			"Part2_N_Section704c_Ending": {
+				"type": "number",
+				"method": "extract",
+				"description": "Ending Section 704(c) gain or loss from Part II, Box N"
+			},
+			"Part3_PartnerShareItems": {
+				"type": "array",
+				"method": "extract",
+				"description": "Extract all line items from Part III (Partner's Share of Current Year Income, Deductions, Credits, and Other Items) on the right side of the form. Each box has a number, optional code, description, and amount.",
+				"items": {
+					"type": "object",
+					"properties": {
+						"BoxNumber": {
+							"type": "string",
+							"method": "extract",
+							"description": "The box number (1-20)"
+						},
+						"Code": {
+							"type": "string",
+							"method": "extract",
+							"description": "The letter code if present (A, B, C, etc.)"
+						},
+						"Description": {
+							"type": "string",
+							"method": "extract",
+							"description": "Description of the item or 'See attached statement' if applicable"
+						},
+						"Amount": {
+							"type": "number",
+							"method": "extract",
+							"description": "Dollar amount for this item"
+						},
+						"HasStatement": {
+							"type": "boolean",
+							"method": "extract",
+							"description": "True if this line references an attached statement (STMT, see attached, etc.)"
+						}
+					}
+				}
+			}
+		},
+		"definitions": {}
+	}
+}

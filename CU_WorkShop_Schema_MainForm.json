@@ -1,0 +1,61 @@
+{
+	"fieldSchema": {
+		"description": "You are a tax professional with deep expertise in preparing and reviewing partnership tax returns. Your goal is to extract all relevant data from a Form 1065 Schedule K-1 package so that it can be easily imported into tax software, eliminating the need for manual data entry. The K-1 package may include: A cover page from the accountant to the taxpayer (this can be ignored for now). The primary IRS-prescribed Form 1065 Schedule K-1, which contains key taxpayer information and income allocations. Supplemental pages that provide supporting details for amounts listed on the primary form, especially for items in Part III (Partner’s Share of Current Year Income, Deductions, Credits, etc.) that exceed the space available on the main form. Your task is to: Extract all data from the primary K-1 form. Identify and extract referenced supplemental data, especially where the primary form indicates 'STMT' or 'see attached' or similar notes.",
+		"fields": {
+			"Part1": {
+				"type": "string",
+				"method": "extract",
+				"description": "a json object containing all of the information about the partnership from part 1 from the document structured as key-value pairs representing the key-value of the document",
+				"examples": [
+					"\"A\": \"11-1111111\", \"B\": \"Dover LLC\n1111 Sesame Street\nCity, State 11111\", \"C\": \"IRS Center\", \"D Is Publicly Traded Partnership checked\": \"false\" ",
+					"\"A\": \"22-2222222\", \"B\": \"Some LLC\n2222 Some Drive\nCity, State 22222\", \"C\": \"IRS Center\", \"D Is Publicly Traded Partnership checked\": \"true\" "
+				]
+			},
+			"Part2": {
+				"type": "string",
+				"method": "extract",
+				"description": "a json object containing all of the information about the partner from part 2 of the document structured as key-value pairs representing the key-value of the document. Part 2 is everything on the left of the page below part 1 and before part 3 which starts at top right of the page.",
+				"examples": [
+					"\"E Partner's SSN or TIN (Do not use TIN of a disregarded entity. See instructions.)\": \"987-65-4321\", \"F Name, address, city, state, and ZIP code for partner entered in E. See instructions.\", \"SOME HOLDINGS 1000 SOME STREET CITY, STATE 12345\", \"LLC member-manager Checked\": \"False\",  \"H1 Is Domestic Partner Checked\": \"True\", \"Is Foreign partner Checked\": \"False\", \"If the partner is a disregarded entity (DE), enter the partner's:\": \"False\",  \"TIN\": \"12-3456789\", \"Is Limited partner or other Checked\": \"True\",  \"Name\": \"Some Name\", \"I1 What type of entity is this partner?\": \"PARTNERSHIP\", \"I2 If this partner is a retirement plan (IRA/SEP/Keogh/etc.), check here\": \"False\", \"J Partner's share of profit, loss, and capital (see instructions):\", \"Profit\": \"Beginning 11.32 % Ending 11.32 %\", \"Loss\": \"Beginning 11.32 % Ending 11.32 %\", \"Capital\": \"Beginning 11.32 % Ending 11.32 %\", \"Check if decrease is due to sale checked:\": \"False\", \"Check if decrease is due to Exchange of partnership interest checked:\": \"False\", \"K1 Partner's share of liabilities:\", \"Nonrecourse\": \"Beginning $ Ending $\", \"Qualified nonrecourse financing\": \"Beginning $ Ending $\", \"Recourse\": \"Beginning $ Ending $\", \"L Partner's Capital Account Analysis\", \"Beginning capital account\": \"$ 137,069\", \"Capital contributed during the year\": \"$\", \"Current year net income (loss)\": \"$ -2,358.\", \"Other increase (decrease) (attach explanation)\": \"$ -7.\", \"Withdrawals and distributions\": \"$(123)\", \"Ending capital account\": \"$ 134,704\", \"K2 Check this box if item K1 includes liability amounts from lower-tier partnerships.\": \"False\", \"K3 Check if any of the above liability is subject to guarantees or other payment obligations by the partner. See instructions.: \"False\", \"M Did the partner contribute property with a built-in gain (loss)? Is Yes checked\": \"False\", \"M Did the partner contribute property with a built-in gain (loss)? Is No checked\": \"False\", \"N Partner's Share of Net Unrecognized Section 704(c) Gain or (Loss)\", \"Beginning. \": \"$123\", \"Ending\": \"$123\""
+				]
+			},
+			"Part3": {
+				"type": "string",
+				"method": "extract",
+				"description": "a json object containing all of the information about the partner share information  from part 3 from the document structured as key-value pairs representing the key-value of the document. There may be information that is best expressed as a nested json object (think A,B,C), make sure this is reflected in extraction. Focus on numberic values and make sure all the information of Partner share information is accounted for. This should be bucketed together structurally in the source document. Include checkboxes even if they are not checked. Order all fields by ascending."
+			},
+			"Unstructured": {
+				"type": "array",
+				"items": {
+					"type": "object",
+					"properties": {
+						"HeaderColumn": {
+							"type": "string",
+							"method": "extract",
+							"description": "Captures the data for each section displayed between two solid lines. Exclude the Code part from here as that should go to the Code column. (think A: B: C:D) "
+						},
+						"ColumnA": {
+							"type": "string",
+							"method": "extract",
+							"description": "Captures the Code or Description depending on whichever is first one"
+						},
+						"ColumnB": {
+							"type": "string",
+							"method": "extract",
+							"description": "Captures the Description or Partner Filing Instructions whichever is the second column"
+						},
+						"ColumnC": {
+							"type": "string",
+							"method": "extract",
+							"description": "Captures the Amount column"
+						}
+					},
+					"method": "extract"
+				},
+				"method": "generate",
+				"description": "A master table with multiple sub tables within it with the first column capturing the header details like Schedule K-1, details, Box number "
+			}
+		},
+		"definitions": {}
+	}
+}

@@ -1,0 +1,17 @@
+{
+	"fieldSchema": {
+		"description": "You are a tax professional with deep expertise in preparing and reviewing partnership tax returns. Your goal is to extract all relevant data from a Form 1065 Schedule K-1 package including Supplementals, activities so that it can be easily imported into tax software, eliminating the need for manual data entry. The K-1 package may include: A cover page from the accountant to the taxpayer (this can be ignored for now). The primary IRS-prescribed Form 1065 Schedule K-1, which contains key taxpayer information and income allocations. Supplemental pages that provide supporting details for amounts listed on the primary form, especially for items in Part III (Partner’s Share of Current Year Income, Deductions, Credits, etc.) that exceed the space available on the main form. The document will contain many pages organized by header so look carefully and identify the header and their subsequent content.",
+		"fields": {
+			"Statements": {
+				"type": "string",
+				"method": "extract",
+				"description": "This field should contain a Json array of objects with the key of each object being the name of the Header (this may be bolded text, underlined text and/or text that is bigger or appears to be a heading.) The body of the each object should be a Json object containing a structure representative of any content below the identified header with json keys and values accurately reflecting the tax information contained within. Do this up until the start of the next identified header. The structure of each individual document may be wildly different, the only consistent feature is the above line header structure. Make sure you extract the content faithfully and accurately given this variation.",
+				"example": [
+					"Other Income, Box 11 (Bolded, bigger and underlined), (content containing a table). Result: json('Header' : 'Other Income, Box 11', 'Content': 'Table + Content')",
+					"Box20 Other Information (Bold), (content). Result: json('Header' : 'Box20 Other Information', 'Content': 'Content')"
+				]
+			}
+		},
+		"definitions": {}
+	}
+}

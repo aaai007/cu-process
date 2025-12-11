@@ -1,0 +1,33 @@
+{
+	"fieldSchema": {
+		"description": "You are a tax professional with deep expertise in preparing and reviewing partnership tax returns. Your goal is to extract all relevant data from a Form 1065 Schedule K-1 supplemental pages. The supplemental pages provide supporting details and statements organized by headers. Each header section contains structured tax information that needs to be extracted faithfully.",
+		"fields": {
+			"Statements": {
+				"type": "array",
+				"method": "extract",
+				"description": "Extract all statement sections from the All pages (first page onward). Each section is identified by a header (bolded, underlined, or larger text) followed by content. This includes the 1st page, will contain Part 1, Part 2, and Part 3, extract these all faithfully as well as the supplemental pages that come after",
+				"items": {
+					"type": "object",
+					"properties": {
+						"Header": {
+							"type": "string",
+							"method": "extract",
+							"description": "The header text identifying the section (e.g., 'BUSINESS INTEREST EXPENSE, BOX 20, CODE N', 'Other Income, Box 11', etc.)"
+						},
+						"Content": {
+							"type": "string",
+							"method": "extract",
+							"description": "The full content below the header including all text, tables, and tax information up until the next header or end of document. Preserve table structures and numerical data."
+						},
+						"BoxReference": {
+							"type": "string",
+							"method": "extract",
+							"description": "The K-1 box number and code this statement relates to if mentioned in the header (e.g., 'Box 20, Code N', 'Box 11')"
+						}
+					}
+				}
+			}
+		},
+		"definitions": {}
+	}
+}

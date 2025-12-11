@@ -1,0 +1,22 @@
+{
+	"fieldSchema": {
+		"fields": {
+			"Part3": {
+				"type": "string",
+				"method": "generate",
+				"description": "Anything on the 1st page of the document underneath the \"Part 3\" Header. This contains numbers 1 through 23, with some letters. This is on the right half of the page. and is always present. Output should be a JSON string with each Key being the field name or letter and the content being the corresponding data."
+			},
+			"Part2": {
+				"type": "string",
+				"method": "generate",
+				"description": "Anything on the 1st page of the document under the \"Part 2\" Header and Before the \"Part 3\". This is below Part 1 and includes all content until Part 3 starts on the right half of the page. Contains letters E through N. Output should be a JSON string with each Key being the field name or letter and the content being the corresponding data."
+			},
+			"Part1": {
+				"type": "string",
+				"method": "generate",
+				"description": "Anything on the 1st page of the document under the header \"Part 1\" before the Header \"Part 2\". Will contain Letters A through D. On the left side of the page. Output should be a JSON string with each Key being the field name or letter and the content being the corresponding data."
+			}
+		},
+		"definitions": {}
+	}
+}

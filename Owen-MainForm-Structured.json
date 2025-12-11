@@ -1,0 +1,103 @@
+{
+	"fieldSchema": {
+		"description": "You are a tax professional with deep expertise in preparing and reviewing partnership tax returns. Your goal is to extract all relevant data from a Form 1065 Schedule K-1 main form (page 1 only). The main form is divided into three parts: Part I (Partnership Information), Part II (Partner Information), and Part III (Partner's Share Items). Each part contains multiple labeled fields that need to be extracted with their box letters/numbers and content.",
+		"fields": {
+			"Part1_PartnershipInformation": {
+				"type": "array",
+				"method": "extract",
+				"description": "Extract all fields from Part I - Information About the Partnership. This section is at the top left of the form and contains boxes A through D with partnership identifying information.",
+				"items": {
+					"type": "object",
+					"properties": {
+						"BoxLabel": {
+							"type": "string",
+							"method": "extract",
+							"description": "The box letter/identifier (A, B, C, or D)"
+						},
+						"FieldName": {
+							"type": "string",
+							"method": "extract",
+							"description": "The descriptive label for this field (e.g., 'Partnership's employer identification number', 'Partnership's name, address, city, state, and ZIP code')"
+						},
+						"Content": {
+							"type": "string",
+							"method": "extract",
+							"description": "The actual value/content filled in for this field"
+						}
+					}
+				}
+			},
+			"Part2_PartnerInformation": {
+				"type": "array",
+				"method": "extract",
+				"description": "Extract all fields from Part II - Information About the Partner. This section is in the middle/bottom left of the form and contains boxes E through N with detailed partner information including SSN/TIN, name, address, entity type, shares of profit/loss/capital, liabilities, capital account analysis, and Section 704(c) information.",
+				"items": {
+					"type": "object",
+					"properties": {
+						"BoxLabel": {
+							"type": "string",
+							"method": "extract",
+							"description": "The box letter/identifier (E through N, may include sub-labels like J, K1, K2, K3, L, M, N)"
+						},
+						"FieldName": {
+							"type": "string",
+							"method": "extract",
+							"description": "The descriptive label for this field (e.g., 'Partner's SSN or TIN', 'Partner's share of profit, loss, and capital', 'Partner's Capital Account Analysis')"
+						},
+						"Content": {
+							"type": "string",
+							"method": "extract",
+							"description": "The actual value/content filled in for this field. For complex fields like tables (profit/loss/capital shares, liabilities, capital account), capture the full table structure with labels and values. For checkboxes, indicate which option is selected."
+						},
+						"HasTable": {
+							"type": "boolean",
+							"method": "extract",
+							"description": "True if this field contains a table with multiple rows/columns (e.g., Box J, K1, L)"
+						}
+					}
+				}
+			},
+			"Part3_PartnerShareItems": {
+				"type": "array",
+				"method": "extract",
+				"description": "Extract all line items from Part III - Partner's Share of Current Year Income, Deductions, Credits, and Other Items. This section is on the right side of the form and contains numbered boxes 1 through 23 (some with letter codes A, B, C, etc.). Each box has a description and may have amounts, codes, or references to attached statements.",
+				"items": {
+					"type": "object",
+					"properties": {
+						"BoxNumber": {
+							"type": "string",
+							"method": "extract",
+							"description": "The box number (1-23)"
+						},
+						"Code": {
+							"type": "string",
+							"method": "extract",
+							"description": "The letter code if present (A, B, C, etc.) for boxes that have sub-items"
+						},
+						"FieldName": {
+							"type": "string",
+							"method": "extract",
+							"description": "The description of the line item (e.g., 'Ordinary business income (loss)', 'Net rental real estate income (loss)', 'Credits', 'Other information')"
+						},
+						"Amount": {
+							"type": "string",
+							"method": "extract",
+							"description": "The dollar amount or value for this line item if present"
+						},
+						"HasStatement": {
+							"type": "boolean",
+							"method": "extract",
+							"description": "True if this line references an attached statement (indicated by 'STMT', 'See attached', '*', or similar notation)"
+						},
+						"StatementReference": {
+							"type": "string",
+							"method": "extract",
+							"description": "Any statement reference text if HasStatement is true (e.g., '* STMT', 'See attached statement')"
+						}
+					}
+				}
+			}
+		},
+		"definitions": {}
+	}
+}
